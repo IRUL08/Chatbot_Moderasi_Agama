@@ -17,6 +17,22 @@
 
 ---
 
+## 📑 Daftar Isi
+
+- [✨ Fitur Utama](#-fitur-utama)
+- [📁 Struktur Proyek](#-struktur-proyek)
+- [📋 Prasyarat](#-prasyarat)
+- [🚀 Cara Menjalankan](#-cara-menjalankan)
+- [🔌 API Endpoints](#-api-endpoints)
+- [🧪 Flow Percakapan (LangGraph)](#-flow-percakapan-langgraph)
+- [📊 Monitoring dengan LangSmith](#-monitoring-dengan-langsmith)
+- [🛠️ Teknologi yang Digunakan](#️-teknologi-yang-digunakan)
+- [🤝 Cara Berkontribusi](#-cara-berkontribusi)
+- [❓ FAQ](#-faq)
+- [📝 Lisensi & Filosofi](#-lisensi--filosofi)
+
+---
+
 ## ✨ Fitur Utama
 
 - 🤖 **LLM Groq** — Inferensi super cepat menggunakan Llama 3
@@ -47,6 +63,16 @@ Chatbot_Moderasi_Agama/
 ├── requirements.txt      # Dependensi pustaka Python
 └── README.md
 ```
+
+---
+
+## 📋 Prasyarat
+
+Sebelum memulai, pastikan Anda telah menginstal perangkat lunak berikut di sistem Anda:
+- **Python 3.10** atau lebih baru.
+- **Git** (Opsional, untuk melakukan clone repository).
+- Akun **Groq** untuk mendapatkan `GROQ_API_KEY` secara gratis.
+- (Opsional) Akun **LangSmith** untuk keperluan *tracing* dan monitoring.
 
 ---
 
@@ -170,6 +196,64 @@ Melalui *dashboard* ini, pengembang dapat memantau:
 | **Backend API** | FastAPI + Uvicorn |
 | **Frontend UI** | HTML5, CSS3 (*Glassmorphism*), Vanilla JS |
 | **Observability** | LangSmith |
+
+---
+
+## 🔌 API Endpoints
+
+Aplikasi ini menyediakan REST API via FastAPI. Dokumentasi interaktif Swagger UI otomatis dapat diakses di `http://localhost:8000/docs` pada saat server sedang berjalan.
+
+### `POST /api/chat`
+Endpoint utama untuk berkomunikasi dengan chatbot.
+- **Request Body (JSON):**
+  ```json
+  {
+    "message": "Apa itu toleransi beragama?"
+  }
+  ```
+- **Response (JSON):**
+  ```json
+  {
+    "answer": "Toleransi beragama adalah...",
+    "intent": "moderasi",
+    "context": "Kutipan dari dokumen referensi (jika ada)..."
+  }
+  ```
+
+### `GET /api/health`
+Endpoint untuk mengecek status kesehatan server backend.
+- **Response (JSON):**
+  ```json
+  {
+    "status": "ok",
+    "service": "Chatbot Moderasi Agama"
+  }
+  ```
+
+---
+
+## 🤝 Cara Berkontribusi
+
+Kami sangat terbuka dan mengapresiasi kontribusi dari siapapun guna mengembangkan proyek positif ini!
+
+1. **Fork** repository ini.
+2. Buat *branch* fitur Anda (`git checkout -b fitur-baru-keren`).
+3. Lakukan *commit* pada perubahan Anda (`git commit -m 'Menambahkan fitur baru'`).
+4. *Push* ke *branch* tersebut (`git push origin fitur-baru-keren`).
+5. Buat **Pull Request**.
+
+---
+
+## ❓ FAQ (Pertanyaan yang Sering Diajukan)
+
+**Q: Kenapa saya mendapatkan pesan error saat instalasi `requirements.txt`?**  
+A: Pastikan Anda menggunakan versi Python 3.10 ke atas dan *virtual environment* sudah diaktifkan sebelum Anda menjalankan perintah `pip install`.
+
+**Q: Apakah chatbot ini membutuhkan koneksi internet?**  
+A: Ya, aplikasi ini mensyaratkan koneksi internet untuk dapat mengirim *request* dan berinteraksi dengan API Groq Llama 3.
+
+**Q: Bisakah saya menggunakan dokumen PDF sendiri (custom)?**  
+A: Tentu saja! Anda cukup menghapus file PDF lama, lalu meletakkan file PDF Anda sendiri di folder `data/` dan jalankan ulang perintah `python -m backend.rag_setup` untuk menghasilkan vektor yang baru.
 
 ---
 
