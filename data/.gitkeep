@@ -1,0 +1,6 @@
+# Folder Data
+# Letakkan file-file PDF tentang moderasi beragama di folder ini.
+# Contoh: Buku Saku Moderasi Beragama, Panduan Toleransi, dll.
+#
+# Setelah menambahkan PDF, jalankan:
+#   python -m backend.rag_setup

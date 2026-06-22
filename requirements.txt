@@ -1,0 +1,20 @@
+# Core Framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-dotenv==1.0.1
+python-multipart==0.0.9
+
+# LangChain Ecosystem
+langchain==0.3.25
+langchain-groq==0.3.2
+langchain-huggingface==0.1.2
+langchain-community==0.3.24
+langgraph==0.4.1
+langsmith==0.3.42
+
+# RAG Components
+faiss-cpu==1.9.0
+pypdf==5.1.0
+
+# Embeddings
+sentence-transformers==3.4.1
